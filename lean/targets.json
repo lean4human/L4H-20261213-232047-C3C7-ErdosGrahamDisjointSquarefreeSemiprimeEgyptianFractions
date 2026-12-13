@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ed0e769632997261884a3a84e5bd5109c102c22833a1f5310b74c9d8be84e181",
-      "source": {
-        "revision": "a2b2522d2d59b294e419b78119b8a31aeea9d125",
-        "path": "README.md",
-        "sha256": "f6a894a9763d0e8f84bdfd75bd7064978ed7c20d2d8a138f6466ca276fd09468",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Old and new problems and results in combinatorial number theory (1980), Section 4, p. 38, question immediately following the assertion about infinitely many disjoint sets with three prime factors.",
-        "prior_credit": "Erdős and Graham posed the two-prime question. Yuren Tang’s June 2026 Lean release uses two published prime estimates as axioms. Shisheng Li’s September 2026 preprint gives a proof whose scale parameter yields arbitrarily large denominators. Linmiao Xu ported the accompanying Lean development."
-      },
       "reading": {
         "en": {
           "statement": "For every positive rational number $q$ whose reduced denominator is squarefree, are there infinitely many pairwise disjoint finite sets of denominators $S_0,S_1,\\ldots$ such that every $n\\in S_i$ is a product of two distinct primes and, for each $i\\ge 0$,\n$$q=\\sum_{n\\in S_i}\\frac{1}{n}\\,?$$",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆关于无平方因子半素数分母的互不相交埃及分数表示问题",
           "value": "把分母下界保留在形式化目标中。任给下界都能表示，等价于原书所问的无穷多个两两不交的表示。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "既约分母 1 可以使用，例如 q = 1。B = 0 允许所有合资格半素数，n = 6 是最小乘积，p = r 和 n = 0、1 被素性与严格排序排除。q = 0 及负数由正性排除，q = 1/4 由分母条件排除。有限集合为空时和为 0。",
+        "correspondence": {
+          "conclusion": "对固定的合资格 q 和每个 B，存在有限集合 S，所有成员均严格大于 B 且为两个不同素数的乘积，其有理数倒数和等于 q。",
+          "correspondence": "无穷个两两不交的表示中，至多 B 个集合能遇到正整数 1 至 B，所以其中某个表示全在 B 以上。反过来，逐次将 B 取为此前有限并集的最大值，空并集用 0，每次取得的新集合与此前所有集合不交。q > 0 保证各集合非空，故这样得到无穷多个不同的表示。",
+          "definitions": "Rat.den 是有理数既约式的正分母。S 是由自然数分母组成的有限集合。每个成员可选择各自的两个素数，严格排序后写成 p < r 且 n = p * r。",
+          "hypotheses": "每个 q 须为正且既约分母无平方因子。B 在这两个条件之内任意取自然数。中文和英文都把两两不交定义为不同索引的分母集合交为空。",
+          "reviewer": "site-review-woeadaubT49b7uLBixqsOtAe32YX_RHakoLbRIL9xpQ",
+          "scope": "1980 年选定出处提出两个不同素因子的原问，故 form 和 targetRegistration.kind 均为 open-question，学科为数论，research-paper 是研究文献来源标签，Erdős Problems 306 是相关索引。索引快照与 Formal Conjectures 9bc65daced6ad17f08f3fada894af359ce75c38b 的 Erdos306.erdos_306 陈述只量化一个递增分母表。原书两个素因子的提问承接无穷多个互不相交的要求。 https://www.erdosproblems.com/306",
+          "source_statement": "Erdős 与 Graham，1980 年专著第 4 节《Unit Fractions》，印刷第 38 页、扫描 PDF 第 34 页。作者报告三个不同素因子的无穷多个互不相交表示后问 “Whether this can be done with two prime factors is not clear.” 其中 “this” 承接整个表示断言。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=34"
+        },
+        "dependencies": "目标只导入 Mathlib，使用 Rat.den、Squarefree、Nat.Prime、Finset ℕ、Finset.sum 与有理数运算。Li 的书面证明给出肯定答案。本站目标准入与接受证明需核对本题固定提交的必需 CI 及来自同一运行和尝试次数的产物，证明交付另需合入和本站回执。",
+        "domains": "外层量化 ℚ。索引 i 及数学上等价的下界 B 取自然数。有限集合成员与素因子也取自然数，每项先转入 ℚ 再求倒数。允许 q 为任意正整数及大于 1 的其他正有理数。",
+        "evidence": {
+          "audit_sha256": "b81ad1b496c61ce5f124b5e55ab6830e7426d5fe1d37bd96db4bfe1f424497f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "161a743d86811b6caff3206c5c69e59defcc8da4746cb5748bd010d1f4440fdc"
+        },
+        "nonvacuity": "q = 1 满足两个前提，任意 B 下仍要求非空表示。空和无法满足正目标，单个固定表示也会在 B 至少等于其最大分母时失效。",
+        "preparer": "site-publication-a2b2522d2d59b294e419b78119b8a31aeea9d125",
+        "reviewer": "site-review-woeadaubT49b7uLBixqsOtAe32YX_RHakoLbRIL9xpQ",
+        "source_sha256": "f6a894a9763d0e8f84bdfd75bd7064978ed7c20d2d8a138f6466ca276fd09468",
+        "target_digest": "ed0e769632997261884a3a84e5bd5109c102c22833a1f5310b74c9d8be84e181"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Old and new problems and results in combinatorial number theory (1980), Section 4, p. 38, question immediately following the assertion about infinitely many disjoint sets with three prime factors.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham posed the two-prime question. Yuren Tang’s June 2026 Lean release uses two published prime estimates as axioms. Shisheng Li’s September 2026 preprint gives a proof whose scale parameter yields arbitrarily large denominators. Linmiao Xu ported the accompanying Lean development.",
+        "revision": "a2b2522d2d59b294e419b78119b8a31aeea9d125",
+        "sha256": "f6a894a9763d0e8f84bdfd75bd7064978ed7c20d2d8a138f6466ca276fd09468"
+      },
+      "state": "ready",
+      "target_digest": "ed0e769632997261884a3a84e5bd5109c102c22833a1f5310b74c9d8be84e181"
     }
   }
 }
