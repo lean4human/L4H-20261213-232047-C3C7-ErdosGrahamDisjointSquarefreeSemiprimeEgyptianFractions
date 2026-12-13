@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "q = 1 的既约分母 1 无平方因子，原题包含它。q = 1/4 的分母含平方因子，故不触发表示结论。",
+      "clause": "en-domain",
+      "conclusion": "每个符合条件的 q 都要有按下界取的表示，分母限制作用于 q.den，属于输入条件。",
+      "definitions": "英文 reduced denominator 与假设中 lowest terms 一致，直接对应 Lean 有理数的规范正分母 q.den。",
+      "dependencies": "Rat.den 从 ℚ 的既约表示取分母，Squarefree 在自然数上排除大于一的因子的平方整除分母。",
+      "hypotheses": "0 < q 与 Squarefree q.den 分别落实英文 positive 与 squarefree。既约 a、b 的正性由 q 的正性和分母规范得到。",
+      "nonvacuity": "q = 1 与 q = 1/6 均使前提成立，此时命题仍要求对每个自然数下界给出满足和式的证据。",
+      "quantifiers": "For every 对应最外层的 ∀ q。两个箭头前提属于同一个 q，均已满足后才要求任意 B 的见证。",
+      "scope_and_credit": "原书第 38 页在该段写 for any a/b with b squarefree。正值来自有限正单位分数的语境，与英文措辞一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "q = 2 包含在量词中，既约分母为 1。以非既约形式写成 8/4 不影响 q.den。",
+      "clause": "zh-domain",
+      "conclusion": "量词保留所有合资格的有理数，成立的前提下才须对各 B 产出同一个和目标 q 的表示。",
+      "definitions": "中文假设把 q 写成既约 a/b，q.den 已按既约形式给出 b，英文与 Lean 共用这一对象。",
+      "dependencies": "规范的 Rat.den 自带正值并对应既约有理数。Squarefree 是自然数条件，避免把分子或某个未约分分母当作输入。",
+      "hypotheses": "“正有理数”给出 0 < q，“既约分母无平方因子”给出 Squarefree q.den。分子的素因子没有额外限制。",
+      "nonvacuity": "例如 q = 5/6 的既约分母 6 无平方因子，既满足两个前提，也要求超出每个下界的表示。",
+      "quantifiers": "“对每个”是遍历 ℚ 的全称量词，正性和既约分母条件都在内层选取分母集合之前。",
+      "scope_and_credit": "1980 年原书的 for any a/b 由“对每个”保留。2015 年三素因子论文的正整数范围仅用作背景。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第一次可用 B = 0，以后取当前已用分母的最大值。严格不等式直接排除再次使用等于该最大值的分母。",
+      "clause": "en-disjoint-family",
+      "conclusion": "给定 B，至多 B 个两两不交的集合可命中 1 至 B，故选其余之一即得到 B < n。反向以此前有限并集的最大值为下一次 B。",
+      "definitions": "Finset ℕ 给出无重复的有限分母集合。英文把 disjoint 定义为异索引集合没有共同分母。",
+      "dependencies": "等价性只用正整数初始区间的有限性、有限并集及递归选取。一次表示的 Lean 声明没有 B 量词。",
+      "hypotheses": "每个集合都须满足同一 q 的正性、既约分母条件以及后续的素因子和和式要求。",
+      "nonvacuity": "正和值使每个递归选出的集合非空，故两两不交的结果确有无穷多个不同集合。",
+      "quantifiers": "固定 q 后，对每个自然数 B 存在一个 S。见证 S 可随 B 变化，所有成员共享同一个 B。",
+      "scope_and_credit": "原书第 38 页先写 infinitely many disjoint sets，再提出二素因子版本。索引上的单次表示对应丢去 B 的条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若恰好只有有限个非空见证，取它们并集的最大值作 B 会排除它们，说明下界必须可以任意增大。",
+      "clause": "zh-disjoint-family",
+      "conclusion": "无穷族推出任意下界，因为各小分母至多命中一个集合。任意下界推出无穷族，因为超过已选集合的有限并集即可保持两两不交。",
+      "definitions": "“两两不交”要求任意 i ≠ j 时交为空。Lean 用每次超过所有已选分母的有限集实现该性质。",
+      "dependencies": "自然数有限集可取上界，非空有限集可取最大值，递归地利用见证得到 S₀、S₁ 等。",
+      "hypotheses": "应用下界表述时，每一步保留原有正性与既约分母假设，有限集 S 的每一个元素都必须严格超过 B。",
+      "nonvacuity": "由于单位分数和固定为正有理数，同一空集合不会被重复选成见证，所造无穷族有实际成员。",
+      "quantifiers": "“无穷多个”按自然数 i 编号，每个见证都表示固定的 q。Lean 对每个 B 提供独立见证。",
+      "scope_and_credit": "这个双向推导落实 Erdős 与 Graham 的原书范围。Li 第 3 节的任意尺度和互斥区间提供肯定方向所需见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "6 可以由 2 和 3 见证。4 只能由重复的素因子 2 得到，30 有三个素因子，均不合资格。",
+      "clause": "en-factors",
+      "conclusion": "每项的分母是恰有两个不同素因子的无平方因子半素数。分母集合之间比较的是 n 的值。",
+      "definitions": "Two distinct primes 等价于将素数因子按大小排序后得到 p < r，再用 n = p * r 表达乘积。",
+      "dependencies": "Nat.Prime 保证因子大于 1，p < r 保证因子互异。自然数乘法与因式分解给出同一判定。",
+      "hypotheses": "同一 n 同时满足 B < n 和半素数条件。Nat.Prime 分别施用于两个自然数因子。",
+      "nonvacuity": "该条件允许 6 和 10 同时出现，因为它们是不同分母，虽共享素数 2。两两不交也只比较分母。",
+      "quantifiers": "For every n in S 对每个成员逐个约束，p 和 r 位于该量词之内，可以随 n 改变。",
+      "scope_and_credit": "原文把三个不同素因子的条件改成两个。2015 年三素因子正整数定理属于所引的相关结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B = 6 时分母 6 被严格下界排除。B = 0 时分母 9 仍被互异素因子的要求排除。",
+      "clause": "zh-factors",
+      "conclusion": "两条素性、严格排序和乘积等式合起来给出题面所要求的无平方因子的半素数分母。",
+      "definitions": "“两个不同素数的乘积”可将两数交换至 p < r。交换不改变自然数乘积或相应倒数。",
+      "dependencies": "Nat.Prime、自然数线序和乘法就能表达此条件，所有合法乘积转为 ℚ 后仍为正数。",
+      "hypotheses": "每个 n 既需高于 B，也须有两个真素数因子。p 和 r 均无单独的下界条件。",
+      "nonvacuity": "取 B = 7，分母 10 可通过这两项局部测试，完整集合还必须满足精确有理数和式。",
+      "quantifiers": "中文的“每个”约束任意索引所选集合里的每一个 n，两个素数在成员量词之后存在。",
+      "scope_and_credit": "中文“不同素数”承接 1980 年原文的 distinct prime factors。Linmiao Xu 的构造也以分离的大小素因子表示。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集合的和是 0，所以对 q > 0 没有空见证。各个集合的有限基数可以随 q 和 B 改变。",
+      "clause": "en-exact-sum",
+      "conclusion": "倒数和与 q 在 ℚ 中精确相等。等式对每个表示成立，不对全部表示的无穷并集求和。",
+      "definitions": "Finset.sum 的被加项是 ℚ 中的 1 除以成员 n 转成的有理数。英语把 q 写在等式左侧，Lean 写在右侧。",
+      "dependencies": "Finset.sum 在 ℚ 中求和，Nat 到 Rat 的显式转换使倒数按有理数除法解释，等式可用对称性换边。",
+      "hypotheses": "正的素数乘积确保 n 非零，且每项都是正单位分数。有限集合中相同分母只能算一次。",
+      "nonvacuity": "q = 1/6、B = 0 时，S = {6} 的和是 1/6。这一有限例子检验求和含义，任意 B 仍另有要求。",
+      "quantifiers": "For each i 明确每个集合独立实现同一个 q。Lean 在选出 S 后对整个 S 要求一个和式等式。",
+      "scope_and_credit": "原页公式中的 a/b 等于同一有限集的单位分数和，KaTeX 实际输出保留了集合成员作为求和下标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B 任意大时，小分母被排除且每项变小，命题允许选择更多项。空和的边界仍由 q 的正性排除。",
+      "clause": "zh-exact-sum",
+      "conclusion": "每个有限集合的和精确等于 q，等号换边保持命题。公式末尾问号体现题面询问该命题真伪。",
+      "definitions": "中文公式的求和下标是 n 属于 S_i，分子为 1，分母为 n，和 Lean 中对 S 的 Finset.sum 对应。",
+      "dependencies": "Lean 使用 Finset.sum、有理数强制转换和除法，KaTeX 实际输出显示了 ∑ 的成员下标及分式。",
+      "hypotheses": "正性排除零目标，成员素因子条件确保单位分数有正分母，互不相交条件约束不同次选出的集合。",
+      "nonvacuity": "例如 q = 4/15、B = 0 时，6 和 10 的倒数之和为 4/15，说明和式同时检查每项及固定目标值。",
+      "quantifiers": "“对每个 i ≥ 0 都有”指定所有自然数索引。固定 q 后，选出每个新集合都须重新满足同一等式。",
+      "scope_and_credit": "和式保留原书的精确等号。Li 的书面证明给出肯定方向，本站须以本题固定目标的正式证明回执验收。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "161a743d86811b6caff3206c5c69e59defcc8da4746cb5748bd010d1f4440fdc",
+  "repository": "lean4human/L4H-20261213-232047-C3C7-ErdosGrahamDisjointSquarefreeSemiprimeEgyptianFractions",
+  "reviewer_operation": "site-review-woeadaubT49b7uLBixqsOtAe32YX_RHakoLbRIL9xpQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "独立核对 revision 3 的管理原件及冻结坐标。manuscript.md 和 Target.lean 与同一提交的未截断 blob 文本逐字一致，Target.lean 的 SHA-256 等于冻结 targetDigest。管理内容的中英文题名、来源、题面和假设逐段匹配冻结稿。KaTeX 0.19.1 严格渲染实际文本共 24 处公式，每种语言的题面为 4 行内加 1 独立式，假设为 7 行内。检查了 S 的下标、求和成员、分式、空集和 i ≠ j。管理标签的数论、原版开放问题和原作者归属与选定出处相符。管理引文 1 的 sourceYear 1980、印刷页 38 与 PDF 页 34 均相符。原句 “Whether this can be done with two prime factors is not clear.” 承接之前的任意无平方因子的分母与无穷多个互不相交表示。相邻的三个素因子结果和后面的乘积问题各有自己的论域。Erdős Problems 306 的固定快照与 Formal Conjectures 的固定 Erdos306.erdos_306 仅陈述单次表示，后者的条目本体为带 sorry 的命题记录。Butler、Erdős 与 Graham 的 2015 年 A51 定理 1 是三个不同素因子的正整数结果，紧随其后的二素因子猜想也在正整数语境。 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/306.lean https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=34 https://math.colgate.edu/~integers/p51/p51.pdf#page=2\n\n对任意合资格 q，若已有无穷多个两两不交的表示，有限集合 {1,…,B} 最多碰到 B 个表示，故可选一个完全避开的表示。反向从 B = 0 起，下一次使用所有此前分母的最大值作为 B，即可递归选出无穷个两两不交的集合。因 q > 0，各集合非空。Lean 的 P 是完整肯定断言。证明 ¬P 等价于给出一个正的既约分母无平方因子的 q 和一个自然数 B，使所有元素严格超过 B 的半素数有限集合均无法求和到 q。两种方向都能解决原问。\n\n管理引文 2 将 Shisheng Li 的 arXiv:2609.32140v1（2026 年 9 月 26 日）记为 written-proof，适用完整冻结目标的肯定方向。定理 1.1 的表述是一次表示，定理 3.1 及第 3 节归约支持任意下界。给定 q = a/b 和 B，选足够大的素数 ℓ 且 ℓ 不整除 ab，使 x = a/(bℓ) 落在定理 3.1 的小目标区间，x 的既约分母为无平方因子的 bℓ。选择 ℓ 个充分大的 y，令 y ≥ max(B,2)，相邻尺度满足下一次的 y⁸ 大于上一次的 y⁹。每个表示中的较大素因子 u > y⁸，故分母 vu > B。同一乘积的最大素因子唯一，各尺度的区间不交就保证各次表示不交。合并后的倒数和为 ℓx = q。第 4 至 9 节给出小目标证明。arXiv 摘要页标明文章为 CC BY 4.0。v1 文中说明当时的附带 Lean 形式化显式假设 Ramanujan 不等式。 https://arxiv.org/html/2609.32140v1#S3.Thmtheorem1 https://arxiv.org/abs/2609.32140v1\n\nLi 后续伴随仓固定 1314c9a8bcedaaf986f61fb6cd7129a834116abb 的 lean/Erdos306/Main.lean 中 Erdos306.erdos_306 给出单次有限集，Core.lean 中 Erdos306.thm_small 提供充分大尺度，Reduction.lean 中 thm_main_of_small 的归约可以携带外部下界。该固定仓未检出独立 LICENSE，Xu 固定版 THIRD_PARTY.md 将所移植的 Li 开发注明为 CC BY 4.0。Linmiao Xu 的 e1a5e2a3317007f0e31b98bf2e80383187b31238 中，Erdos306Unified435.lean 的 SmallTargets、thm_small 与 thm_main_of_small 可沿同一归约把 y 选在 B 及已用分母之上。Solution.lean 的 erdos_306_formal_conjectures 和 erdos_306_finset_omega_Omega 是单次表示的端点。移植仓的自撰代码和 Formal Conjectures 通知为 Apache-2.0，Li 的移植部分依据 THIRD_PARTY.md 的 CC BY 4.0 归属。管理引文 3 的定位与范围相符。 https://github.com/daizisheng/erdos-306/blob/1314c9a8bcedaaf986f61fb6cd7129a834116abb/lean/Erdos306/Core.lean#L100-L113 https://github.com/linrock/math-proofs/blob/e1a5e2a3317007f0e31b98bf2e80383187b31238/erdos-306/Proofs/Erdos306Unified435.lean#L3599-L3741 https://github.com/linrock/math-proofs/blob/e1a5e2a3317007f0e31b98bf2e80383187b31238/erdos-306/THIRD_PARTY.md\n\n管理引文 4 的 Yuren Tang Zenodo v0.0.3 固定归档为 Apache-2.0，日期 2026 年 6 月 19 日，归档 MD5 为 aa73ac6778c2e4fc0d8ea3beeec4339f，与记录相符。Erdos306Final.lean 的 fourier_positivity_unconditional_R2 对每个有限禁用集合 T、正且无平方因子的 b 给出 1/b 的避让表示，包含 b = 1。在两条归档所列 Rosser–Schoenfeld 公理下，可从 T = {1,…,B} 开始，逐次把用过的分母加入 T，取 a 个互不相交的 1/b 表示并求并，因此同样可推出完整避让结论。该归档导出的 Erdos306.erdos_306 是单次表示端点。发布归档的 Audit.lean 和 CI 契约把 Corollary 3 式 (3.8) 及 Theorem 5 式 (3.17)–(3.18) 列为额外 Lean 公理。 https://doi.org/10.5281/zenodo.20767390 https://doi.org/10.1215/ijm/1255631807\n\n本次结论批准冻结目标的独立来源审核。Li 的原文解答依据是管理引文中保存的 written-proof，外部声明以肯定方向提供可复用的构造。本站目标准入需绑定该修订和目标摘要核对正式 CI 与同次产物。本站 proved 还需本题证明 PR 对同一目标的肯定方向通过必需检查、核对同一运行与尝试次数的回执，并确认合入与本站接受记录。",
+  "source_digest": "f6a894a9763d0e8f84bdfd75bd7064978ed7c20d2d8a138f6466ca276fd09468",
+  "target_id": "proposition"
+}
