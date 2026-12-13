@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-232047-C3C7-ErdosGrahamDisjointSquarefreeSemiprimeEgyptianFractions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ed0e769632997261884a3a84e5bd5109c102c22833a1f5310b74c9d8be84e181",
+      "source": {
+        "revision": "1f4563e0d0ba5dc94e41262e1e5b1017bda858de",
+        "path": "README.md",
+        "sha256": "ffe12ecc3ef423b1a549ded0948e208435c2ab6a0d3519869b1593fcf20d53b7",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Old and new problems and results in combinatorial number theory (1980), Section 4, p. 38, question immediately following the assertion about infinitely many disjoint sets with three prime factors.",
+        "prior_credit": "Erdős and Graham posed the two-prime question. Yuren Tang’s June 2026 Lean release uses two published prime estimates as axioms. Shisheng Li’s September 2026 preprint gives a proof whose scale parameter yields arbitrarily large denominators. Linmiao Xu ported the accompanying Lean development."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive rational number $q$ whose reduced denominator is squarefree, are there infinitely many pairwise disjoint finite sets of denominators $S_0,S_1,\\ldots$ such that every $n\\in S_i$ is a product of two distinct primes and, for each $i\\ge 0$,\n$$q=\\sum_{n\\in S_i}\\frac{1}{n}\\,?$$",
+          "title": "Erdős and Graham’s question on disjoint Egyptian fractions with squarefree semiprime denominators",
+          "value": "The target captures a representation above every denominator bound. This is equivalent to the infinitely many disjoint representations asked for in the monograph."
+        },
+        "zh": {
+          "statement": "对每个既约分母无平方因子的正有理数 $q$，是否存在无穷多个两两不交的有限分母集合 $S_0,S_1,\\ldots$，使得每个 $n\\in S_i$ 都是两个不同素数的乘积，并且对每个 $i\\ge 0$ 都有\n$$q=\\sum_{n\\in S_i}\\frac{1}{n}\\,?$$",
+          "title": "埃尔德什与格雷厄姆关于无平方因子半素数分母的互不相交埃及分数表示问题",
+          "value": "把分母下界保留在形式化目标中。任给下界都能表示，等价于原书所问的无穷多个两两不交的表示。"
+        }
+      }
+    }
+  }
 }
